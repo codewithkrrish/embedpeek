@@ -1,0 +1,1 @@
+{"description":"Design Discord embeds in your browser — live preview, character limits, presets, JSON and discord.py export.","devDependencies":{"jsdom":"^25.0.0"},"name":"embedpeek","private":true,"scripts":{"test":"node --test tests/"},"version":"1.0.0"}

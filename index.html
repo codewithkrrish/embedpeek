@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EmbedPeek — Design Discord embeds in your browser</title>
+  <meta name="description" content="Build Discord embeds visually: live preview, character limits, presets, and copy-paste JSON or discord.py code. Free, no sign-up, everything runs in your browser.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235865f2'/%3E%3Crect x='8' y='8' width='4' height='16' rx='1' fill='white'/%3E%3Crect x='15' y='8' width='9' height='3' rx='1' fill='white'/%3E%3Crect x='15' y='13' width='9' height='3' rx='1' fill='white'/%3E%3C/svg%3E">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <rect x="3" y="4" width="4" height="16" rx="1"></rect>
+            <line x1="11" y1="8" x2="21" y2="8"></line>
+            <line x1="11" y1="12" x2="21" y2="12"></line>
+            <line x1="11" y1="16" x2="17" y2="16"></line>
+          </svg>
+        </span>
+        EmbedPeek
+      </a>
+      <nav class="topnav" aria-label="Page sections">
+        <a href="#designer">Designer</a>
+        <a href="#limits">Limits</a>
+        <a href="#faq">FAQ</a>
+        <a class="github-link" href="https://github.com/codewithkrrish/embedpeek" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          GitHub
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Design Discord embeds <span class="accent-word">without sending a single test message.</span></h1>
+      <p class="lede">Type on the left, watch the embed take shape on the right — exactly how it will look in Discord. Then copy the JSON or the discord.py code and paste it into your bot.</p>
+      <div class="hero-pills">
+        <span class="pill"><span class="dot"></span>No sign-up</span>
+        <span class="pill"><span class="dot"></span>Runs 100% in your browser</span>
+        <span class="pill"><span class="dot"></span>Free, forever</span>
+        <span class="pill"><span class="dot"></span>Draft auto-saved on this device</span>
+      </div>
+    </section>
+
+    <section class="designer" id="designer">
+      <!-- ======================= Editor ======================= -->
+      <div class="card editor-card">
+        <div class="card-head">
+          <h2>Embed editor</h2>
+          <p class="hint">Everything updates live as you type.</p>
+        </div>
+        <div class="card-body">
+          <div class="preset-row" role="group" aria-label="Start from a preset">
+            <span class="preset-label">Start from a preset</span>
+            <button type="button" class="btn" data-preset="welcome">Welcome message</button>
+            <button type="button" class="btn" data-preset="rules">Server rules</button>
+            <button type="button" class="btn" data-preset="announcement">Announcement</button>
+            <button type="button" class="btn" data-preset="giveaway">Giveaway</button>
+          </div>
+
+          <div class="form-section">
+            <h3>Content</h3>
+            <label class="field-label" for="title">Title <span class="count" id="title-count"></span></label>
+            <input type="text" id="title" maxlength="512" placeholder="e.g. Welcome to the server!" autocomplete="off">
+
+            <label class="field-label" for="title-url">Title link</label>
+            <input type="url" id="title-url" placeholder="https://… (optional — makes the title clickable)" autocomplete="off">
+            <p class="field-note">Leave empty if the title shouldn't link anywhere.</p>
+
+            <label class="field-label" for="description">Description <span class="count" id="description-count"></span></label>
+            <textarea id="description" rows="4" maxlength="8192" placeholder="The main text of your embed. Line breaks work — press Enter for a new line."></textarea>
+          </div>
+
+          <div class="form-section">
+            <h3>Colour</h3>
+            <div class="color-row">
+              <input type="color" id="color-picker" value="#5865f2" aria-label="Pick an accent colour">
+              <input type="text" id="color-hex" value="#5865f2" maxlength="7" spellcheck="false" aria-label="Accent colour hex code">
+            </div>
+            <div class="swatches" id="swatches" aria-label="Colour presets"></div>
+          </div>
+
+          <div class="form-section">
+            <h3>Author</h3>
+            <label class="field-label" for="author-name">Name <span class="count" id="author-count"></span></label>
+            <input type="text" id="author-name" maxlength="512" placeholder="e.g. Server Bot" autocomplete="off">
+            <label class="field-label" for="author-icon">Icon URL</label>
+            <input type="url" id="author-icon" placeholder="https://… (small round icon, optional)" autocomplete="off">
+          </div>
+
+          <div class="form-section">
+            <h3>Images</h3>
+            <label class="field-label" for="thumbnail-url">Thumbnail URL</label>
+            <input type="url" id="thumbnail-url" placeholder="https://… (small image, top right)" autocomplete="off">
+            <label class="field-label" for="image-url">Large image URL</label>
+            <input type="url" id="image-url" placeholder="https://… (big image under the text)" autocomplete="off">
+            <p class="field-note">Use direct image links (ending in .png, .jpg, .gif, .webp). Discord won't load page links.</p>
+          </div>
+
+          <div class="form-section">
+            <h3>Fields</h3>
+            <p id="fields-empty">No fields yet. Fields are the labelled rows inside an embed — useful for rules, prizes, links, and stats.</p>
+            <div id="fields-list"></div>
+            <button type="button" class="btn" id="add-field">Add field</button>
+          </div>
+
+          <div class="form-section">
+            <h3>Footer &amp; timestamp</h3>
+            <label class="field-label" for="footer-text">Footer text <span class="count" id="footer-count"></span></label>
+            <input type="text" id="footer-text" maxlength="4096" placeholder="e.g. Thanks for joining us" autocomplete="off">
+            <label class="field-label" for="footer-icon">Footer icon URL</label>
+            <input type="url" id="footer-icon" placeholder="https://… (optional)" autocomplete="off">
+            <label class="field-label" for="timestamp-mode">Timestamp</label>
+            <select id="timestamp-mode">
+              <option value="none">No timestamp</option>
+              <option value="now">Right now</option>
+              <option value="custom">Custom date &amp; time</option>
+            </select>
+            <div id="timestamp-custom-wrap" style="display:none; margin-top: 10px;">
+              <input type="datetime-local" id="timestamp-custom" style="width:100%; background: var(--bg-soft); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); color: var(--text); font-family: var(--font); font-size: 14px; padding: 9px 11px; color-scheme: dark;">
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-danger" id="reset-btn">Reset</button>
+            <span class="draft-note" id="draft-note">Draft saved on this device</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================= Preview ======================= -->
+      <div class="preview-col">
+        <div class="card preview-card" id="preview-card">
+          <div class="card-head">
+            <h2>Live preview</h2>
+            <p class="hint">How it looks in Discord's dark theme.</p>
+          </div>
+          <div class="card-body">
+            <div class="preview-stage">
+              <div class="fake-message">
+                <div class="fake-avatar" aria-hidden="true">Y</div>
+                <div class="fake-message-head">YourBot <time>Today at 9:08 AM</time></div>
+              </div>
+              <div class="fake-message-body">
+                <div class="preview-empty" id="preview-empty">
+                  <strong>Nothing here yet</strong>
+                  Start typing on the left — your embed will appear here.
+                </div>
+                <div class="discord-embed" id="embed-preview" style="display:none;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="counter-bar">
+            <div class="counter-row">
+              <span id="total-count">0 / 6,000 characters</span>
+              <span id="fields-count">0 / 25 fields</span>
+            </div>
+            <div class="meter" role="progressbar" aria-label="Total embed characters used"><div class="meter-fill" id="total-bar"></div></div>
+          </div>
+          <div class="card-body" style="padding-top: 0;">
+            <div class="warnings" id="warnings" role="alert"></div>
+          </div>
+        </div>
+
+        <!-- ======================= Output ======================= -->
+        <div class="card">
+          <div class="card-head">
+            <h2>Copy it out</h2>
+            <p class="hint">JSON for webhooks and APIs, or ready-to-paste discord.py.</p>
+          </div>
+          <div class="output-tabs" role="tablist" aria-label="Output format">
+            <button type="button" class="output-tab active" data-output-tab="json" role="tab">JSON</button>
+            <button type="button" class="output-tab" data-output-tab="python" role="tab">discord.py</button>
+          </div>
+          <div class="output-code-wrap">
+            <pre class="output-code" id="output-json">{}</pre>
+            <pre class="output-code" id="output-python" style="display:none;"></pre>
+          </div>
+          <div class="output-actions">
+            <button type="button" class="btn btn-primary" id="copy-output" data-copy="json">Copy</button>
+            <button type="button" class="btn" id="download-json">Download embed.json</button>
+          </div>
+        </div>
+
+        <!-- ======================= Import ======================= -->
+        <div class="card">
+          <div class="card-head">
+            <h2>Import an embed</h2>
+            <p class="hint">Got an embed JSON from somewhere else? Paste it here to edit it.</p>
+          </div>
+          <div class="card-body import-box">
+            <label class="field-label" for="import-text">Embed JSON</label>
+            <textarea id="import-text" placeholder='{"title": "Hello", "description": "…"}'></textarea>
+            <div class="import-row">
+              <button type="button" class="btn btn-primary" id="import-btn">Load into editor</button>
+              <label class="btn file-btn" for="import-file">Choose a .json file</label>
+              <input type="file" id="import-file" accept=".json,application/json" style="display:none;">
+              <span class="import-status" id="import-status" role="status"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= Info ======================= -->
+    <section class="info">
+      <div class="card">
+        <div class="card-body">
+          <h3>How it works</h3>
+          <ol class="steps">
+            <li><strong>Fill in the form</strong> — or start from a preset and tweak it.</li>
+            <li><strong>Check the preview</strong> — it matches Discord's dark theme, pixel for pixel where it matters.</li>
+            <li><strong>Copy the code</strong> — JSON for a webhook, or discord.py to drop straight into your bot.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <h3>Why I built this</h3>
+          <p>I kept sending test embeds to a private channel, tweaking one thing, sending again, deleting the mess. It was slow and it spammed my own server. So I made the preview live here instead — what you see is what Discord shows, no test messages needed.</p>
+          <p>It runs entirely in your browser. No account, no server, nothing you type ever leaves your machine.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <h3>What it can't do</h3>
+          <p>It doesn't send the embed for you — that's your bot's job, and the code tab gives you exactly what to paste. It also can't preview how an embed looks on mobile (the layout is the same, just narrower), and it trusts the image URLs you give it — if a link is dead, Discord shows nothing there either.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="limits-section" id="limits">
+      <h2>Discord's embed limits</h2>
+      <table class="limits-table">
+        <tbody>
+          <tr><th>Title</th><td>256 characters</td><td>The heading at the top of the embed.</td></tr>
+          <tr><th>Description</th><td>4,096 characters</td><td>The main body text.</td></tr>
+          <tr><th>Fields</th><td>25 per embed</td><td>Each field name: 256 chars. Each value: 1,024 chars.</td></tr>
+          <tr><th>Footer text</th><td>2,048 characters</td><td>The small line at the bottom.</td></tr>
+          <tr><th>Author name</th><td>256 characters</td><td>The name shown above the title.</td></tr>
+          <tr><th>Total</th><td>6,000 characters</td><td>Everything above added together. Discord rejects the whole embed past this.</td></tr>
+          <tr><th>Embeds per message</th><td>10</td><td>One message can carry up to ten embeds.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="faq-section" id="faq">
+      <h2>Questions people actually ask</h2>
+      <div class="faq-item">
+        <h3>Does EmbedPeek send the embed to my server?</h3>
+        <p>No. It only builds the embed and hands you the code. Paste the JSON into a webhook or the Python snippet into your bot, and your bot sends it.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Is the preview really what Discord shows?</h3>
+        <p>Yes, for the dark theme — same background, same font sizes, same spacing, same field layout. Light theme uses the same layout with lighter colours, so if it looks right here it looks right there.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Where does my draft go?</h3>
+        <p>Nowhere. It's saved in your browser's local storage on your own device, and the Reset button wipes it. Nothing is uploaded anywhere.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I use this with a webhook?</h3>
+        <p>Yes — copy the JSON, wrap it as <code>{"embeds": [ … ]}</code>, and POST it to your webhook URL. Discord accepts up to ten embeds per message.</p>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" class="preview-fab" id="preview-fab">See preview ↓</button>
+
+  <footer class="page-footer">
+    <p>EmbedPeek — a free tool by <a href="https://github.com/codewithkrrish">Krrish</a>. Not affiliated with Discord Inc.</p>
+    <p>Found a bug or want a feature? Open an issue on <a href="https://github.com/codewithkrrish/embedpeek">GitHub</a>.</p>
+  </footer>
+
+  <script>
+    // The floating preview button is the only bit of behaviour small enough
+    // to live inline — everything else is in app.js.
+    document.getElementById("preview-fab").addEventListener("click", function () {
+      document.getElementById("preview-card").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
